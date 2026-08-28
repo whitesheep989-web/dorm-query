@@ -1,297 +1,183 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>宿舍查询</title>
-  <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" />
   <style>
     * {
-      box-sizing: border-box;
       margin: 0;
       padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
     }
+    html, body { height: 100%; }
     body {
-      font-family: "Noto Sans SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: #0f172a;
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 40%, #334155 100%);
-      position: relative;
-      overflow: hidden;
+      padding: 16px;
     }
-    body::before,
-    body::after {
-      content: "";
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(80px);
-      opacity: 0.4;
-      pointer-events: none;
-    }
-    body::before {
-      width: 400px;
-      height: 400px;
-      background: #3b82f6;
-      top: -100px;
-      left: -100px;
-    }
-    body::after {
-      width: 350px;
-      height: 350px;
-      background: #8b5cf6;
-      bottom: -80px;
-      right: -80px;
-    }
-    .container {
-      width: 100%;
-      max-width: 460px;
-      position: relative;
-      z-index: 1;
-    }
+    .wrap { width: 100%; max-width: 420px; }
     .card {
-      background: rgba(255, 255, 255, 0.97);
-      backdrop-filter: blur(20px);
-      border-radius: 20px;
-      padding: 40px 32px 32px;
-      box-shadow:
-        0 25px 60px -15px rgba(0, 0, 0, 0.4),
-        0 0 0 1px rgba(255, 255, 255, 0.1);
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 32px 24px 24px;
       text-align: center;
     }
-    .icon-wrap {
-      width: 64px;
-      height: 64px;
-      margin: 0 auto 20px;
-      border-radius: 16px;
-      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 8px 24px -6px rgba(59, 130, 246, 0.5);
+    .icon {
+      width: 56px; height: 56px;
+      margin: 0 auto 16px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #3b82f6, #6366f1);
+      display: flex; align-items: center; justify-content: center;
     }
-    .icon-wrap svg {
-      width: 32px;
-      height: 32px;
-      fill: white;
-    }
-    h1 {
-      font-size: 26px;
-      font-weight: 700;
-      color: #0f172a;
-      margin-bottom: 8px;
-      letter-spacing: 1px;
-    }
-    .subtitle {
-      font-size: 14px;
-      color: #64748b;
-      margin-bottom: 28px;
-      font-weight: 400;
-    }
-    .input-group {
-      text-align: left;
-      margin-bottom: 20px;
-    }
-    .input-label {
-      display: block;
-      font-size: 14px;
-      font-weight: 500;
-      color: #334155;
-      margin-bottom: 8px;
-    }
-    .input-wrapper {
-      position: relative;
-    }
-    input[type="text"] {
-      width: 100%;
-      padding: 14px 16px 14px 44px;
+    .icon svg { width: 28px; height: 28px; fill: #fff; }
+    h1 { font-size: 22px; color: #0f172a; margin-bottom: 6px; }
+    .tip { font-size: 13px; color: #94a3b8; margin-bottom: 24px; }
+    .field { text-align: left; margin-bottom: 18px; }
+    .field label { display: block; font-size: 14px; color: #475569; margin-bottom: 8px; }
+    .field input {
+      width: 100%; height: 48px;
+      padding: 0 14px;
       border: 1.5px solid #e2e8f0;
-      border-radius: 12px;
-      font-size: 16px;
-      color: #0f172a;
+      border-radius: 10px;
+      font-size: 16px; color: #0f172a;
       background: #f8fafc;
       outline: none;
-      transition: all 0.25s ease;
-      font-family: inherit;
+      -webkit-appearance: none; appearance: none;
     }
-    input[type="text"]:focus {
-      border-color: #3b82f6;
-      background: #ffffff;
-      box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.12);
-    }
-    input[type="text"]::placeholder {
-      color: #94a3b8;
-    }
-    .input-icon {
-      position: absolute;
-      left: 14px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 20px;
-      height: 20px;
-      color: #94a3b8;
-      pointer-events: none;
-    }
-    button {
-      width: 100%;
-      padding: 14px;
-      border: none;
-      border-radius: 12px;
+    .field input:focus { border-color: #3b82f6; background: #fff; }
+    .field input::placeholder { color: #cbd5e1; }
+    .btn {
+      width: 100%; height: 48px;
+      border: none; border-radius: 10px;
       background: linear-gradient(135deg, #3b82f6, #6366f1);
-      color: white;
-      font-size: 16px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.25s ease;
-      font-family: inherit;
-      letter-spacing: 2px;
-      position: relative;
-      overflow: hidden;
+      color: #fff; font-size: 16px; font-weight: 600;
+      cursor: pointer; letter-spacing: 2px;
+      -webkit-appearance: none; appearance: none;
     }
-    button:hover:not(:disabled) {
-      transform: translateY(-1px);
-      box-shadow: 0 8px 24px -6px rgba(59, 130, 246, 0.5);
+    .btn:active { opacity: 0.85; }
+    .btn:disabled { opacity: 0.6; }
+    .err {
+      margin-top: 14px; padding: 10px 12px;
+      border-radius: 8px; background: #fef2f2; color: #dc2626;
+      font-size: 13px; display: none;
     }
-    button:active:not(:disabled) {
-      transform: translateY(0);
+    .err.show { display: block; }
+    .result {
+      margin-top: 18px; background: #fff;
+      border-radius: 16px; padding: 22px 20px; display: none;
     }
-    button:disabled {
-      opacity: 0.7;
-      cursor: not-allowed;
-    }
-    .btn-text {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .spinner {
-      display: none;
-      width: 18px;
-      height: 18px;
-      border: 2.5px solid rgba(255, 255, 255, 0.3);
-      border-top-color: white;
-      border-radius: 50%;
-      animation: spin 0.7s linear infinite;
-    }
-    button.loading .spinner {
-      display: inline-block;
-    }
-    button.loading .btn-label {
-      display: none;
-    }
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
-    .message {
-      margin-top: 16px;
-      padding: 10px 14px;
-      border-radius: 10px;
-      font-size: 14px;
-      text-align: center;
-      display: none;
-    }
-    .message.error {
-      display: block;
-      background: #fef2f2;
-      color: #dc2626;
-      border: 1px solid #fecaca;
-    }
-    .result-card {
-      margin-top: 24px;
-      background: rgba(255, 255, 255, 0.97);
-      backdrop-filter: blur(20px);
-      border-radius: 20px;
-      padding: 28px 24px;
-      box-shadow:
-        0 25px 60px -15px rgba(0, 0, 0, 0.4),
-        0 0 0 1px rgba(255, 255, 255, 0.1);
-      text-align: center;
-      opacity: 0;
-      transform: translateY(12px);
-      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-      display: none;
-    }
-    .result-card.show {
-      opacity: 1;
-      transform: translateY(0);
-      display: block;
-    }
-    .result-header {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      margin-bottom: 20px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid #e2e8f0;
-    }
-    .result-header svg {
-      width: 22px;
-      height: 22px;
-      color: #10b981;
-    }
-    .result-header h2 {
-      font-size: 18px;
-      font-weight: 700;
-      color: #0f172a;
-    }
-    .result-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-    }
-    .result-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 12px 4px;
+    .result.show { display: block; }
+    .result-title {
+      font-size: 17px; color: #0f172a; text-align: center;
+      padding-bottom: 14px; margin-bottom: 4px;
       border-bottom: 1px solid #f1f5f9;
     }
-    .result-item:last-child {
-      border-bottom: none;
+    .row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 11px 0; border-bottom: 1px solid #f8fafc;
     }
-    .result-item .label {
-      font-size: 14px;
-      color: #64748b;
-      font-weight: 400;
+    .row:last-child { border-bottom: none; }
+    .row .k { font-size: 14px; color: #64748b; }
+    .row .v {
+      font-size: 14px; color: #0f172a; font-weight: 600;
+      text-align: right; word-break: break-all; max-width: 60%;
     }
-    .result-item .value {
-      font-size: 15px;
-      color: #0f172a;
-      font-weight: 600;
-      text-align: right;
-      word-break: break-all;
-      max-width: 60%;
-    }
-    .footer-tip {
-      margin-top: 20px;
-      font-size: 12px;
-      color: rgba(255, 255, 255, 0.4);
-      text-align: center;
-    }
-    @media (max-width: 480px) {
-      .card {
-        padding: 32px 22px 24px;
-      }
-      h1 {
-        font-size: 22px;
-      }
-      .result-card {
-        padding: 22px 18px;
-      }
+    .foot {
+      margin-top: 16px; text-align: center;
+      font-size: 11px; color: rgba(255,255,255,0.3);
     }
   </style>
 </head>
 <body>
-  <div class="container">
+  <div class="wrap">
     <div class="card">
-      <div class="icon-wrap">
-        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-          <path d="M12 2L2 7v2h20V7L12 2zM4 11v9h4v-5h8v5h4v-9H4z"/>
-        </svg>
+      <div class="icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2L2 7v2h20V7L12 2zM4 11v9h4v-5h8v5h4v-9H4z"/></svg>
       </div>
       <h1>宿舍查询</h1>
-      <p class="subtitle">请输入您的身份证号码</p>
-      <div clas
+      <p class="tip">请输入您的身份证号码</p>
+      <div class="field">
+        <label>身份证号码</label>
+        <input type="text" id="idCard" placeholder="请输入身份证号码" maxlength="18" autocomplete="off">
+      </div>
+      <button class="btn" id="btn" onclick="doQuery()">查 询</button>
+      <div class="err" id="err"></div>
+    </div>
+    <div class="result" id="result">
+      <div class="result-title">查询结果</div>
+      <div id="rows"></div>
+    </div>
+    <p class="foot">数据来源：学生信息查询系统</p>
+  </div>
+  <script>
+    var API = "https://dorm-query.whitesheep989.workers.dev";
+    var FIELDS = [
+      ["name", "姓名"],
+      ["class", "班级"],
+      ["gender", "性别"],
+      ["dorm_building", "宿舍楼"],
+      ["dorm_type", "宿舍类型"],
+      ["room", "房间号"],
+      ["bed", "床位号"]
+    ];
+    var input = document.getElementById("idCard");
+    var btn = document.getElementById("btn");
+    var errBox = document.getElementById("err");
+    var resultBox = document.getElementById("result");
+    var rowsBox = document.getElementById("rows");
+    input.addEventListener("input", function () {
+      this.value = this.value.replace(/[^\dXx]/g, "").toUpperCase();
+    });
+    input.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") doQuery();
+    });
+    function showErr(msg) {
+      errBox.textContent = msg;
+      errBox.classList.add("show");
+    }
+    function hideErr() { errBox.classList.remove("show"); }
+    function render(data) {
+      rowsBox.innerHTML = "";
+      FIELDS.forEach(function (f) {
+        var val = data[f[0]];
+        if (val === undefined || val === null || val === "") val = "-";
+        var row = document.createElement("div");
+        row.className = "row";
+        row.innerHTML = '<span class="k">' + f[1] + '</span><span class="v">' + val + '</span>';
+        rowsBox.appendChild(row);
+      });
+      resultBox.classList.add("show");
+    }
+    async function doQuery() {
+      var id = input.value.trim().toUpperCase();
+      hideErr();
+      resultBox.classList.remove("show");
+      if (!id) { showErr("请输入身份证号码"); input.focus(); return; }
+      if (id.length < 15) { showErr("身份证号码长度不正确"); input.focus(); return; }
+      btn.disabled = true;
+      btn.textContent = "查询中...";
+      try {
+        var res = await fetch(API, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ id_card: id })
+        });
+        var json = await res.json();
+        if (!json.success) { showErr(json.message || "未查询到相关信息"); return; }
+        render(json.data || {});
+      } catch (e) {
+        showErr("查询失败，请稍后重试");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "查 询";
+      }
+    }
+  </script>
+</body>
+</html>
